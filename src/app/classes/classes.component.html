@@ -1,0 +1,210 @@
+<div id="classes" class="section fade-in">
+    <div class="mb-6 flex justify-between items-center">
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Class Management</h2>
+        <button (click)="openModal()"
+            class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-colors">
+            Add New Class
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let class of classes; let i = index"
+            class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 card-hover">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ class.grade }} - Section {{
+                    class.section }}</h3>
+                <span class="px-2 py-1 text-xs font-semibold rounded-full" [ngClass]="getStatusColor(class.status)">{{
+                    class.status }}</span>
+            </div>
+
+            <div class="space-y-2 text-sm text-gray-600 dark:text-gray-300 mb-4">
+                <p><span class="font-medium">Subjects:</span> {{ class.subjects.join(', ') }}</p>
+                <p><span class="font-medium">Class Teacher:</span> {{ class.classTeacher }}</p>
+                <p><span class="font-medium">Classroom:</span> {{ class.classroom }}</p>
+                <p><span class="font-medium">Grade:</span> {{ class.grade }}</p>
+                <p><span class="font-medium">Capacity:</span>
+                    <span [ngClass]="getCapacityColor(class.students, class.maxCapacity)">
+                        {{ class.students }}/{{ class.maxCapacity }}
+                    </span>
+                </p>
+            </div>
+
+            <div class="mb-4">
+                <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-1">
+                    <span>Class Capacity</span>
+                    <span>{{ ((class.students / class.maxCapacity) * 100).toFixed(0) }}%</span>
+                </div>
+                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div class="h-2 rounded-full transition-all duration-300" [ngClass]="{
+                            'bg-green-500': (class.students / class.maxCapacity) < 0.75,
+                            'bg-yellow-500': (class.students / class.maxCapacity) >= 0.75 && (class.students / class.maxCapacity) < 0.9,
+                            'bg-red-500': (class.students / class.maxCapacity) >= 0.9
+                        }" [style.width.%]="(class.students / class.maxCapacity) * 100">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex space-x-2">
+                <button
+                    class="flex-1 bg-primary text-white py-2 px-3 rounded text-sm hover:bg-secondary transition-colors">
+                    View Details
+                </button>
+                <button
+                    class="flex-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-2 px-3 rounded text-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                    (click)="editClass(class)">
+                    Edit
+                </button>
+                <button (click)="deleteClass(class.id)"
+                    class="flex-1 border border-red-300 dark:border-red-600 text-red-700 dark:text-red-400 py-2 px-3 rounded text-sm hover:bg-red-50 dark:hover:bg-red-900 transition-colors">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="showModal"
+        class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full flex items-center justify-center z-[1000]">
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl max-w-md w-full">
+            <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Add New Class</h3>
+            <form (ngSubmit)="addClass()">
+                <div class="mb-4">
+                    <label for="newClassGrade"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Grade</label>
+                    <input type="text" id="newClassGrade" name="newClassGrade" [(ngModel)]="newClass.grade"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        (ngModelChange)="onGradeChange(newClass.grade || '')" required>
+                </div>
+                <div class="mb-4">
+                    <label for="newClassSection"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Section</label>
+                    <input type="text" id="newClassSection" name="newClassSection" [(ngModel)]="newClass.section"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label for="newClassTeacher"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Class Teacher</label>
+                    <input type="text" id="newClassTeacher" name="newClassTeacher" [(ngModel)]="newClass.classTeacher"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label for="newClassroom"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Classroom</label>
+                    <input type="text" id="newClassroom" name="newClassroom" [(ngModel)]="newClass.classroom"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label for="newStudents"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Initial Students</label>
+                    <input type="number" id="newStudents" name="newStudents" [(ngModel)]="newClass.students"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        min="0" required>
+                </div>
+                <div class="mb-4">
+                    <label for="newMaxCapacity"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Max Capacity</label>
+                    <input type="number" id="newMaxCapacity" name="newMaxCapacity" [(ngModel)]="newClass.maxCapacity"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        min="1" max="50" required>
+                </div>
+                <div class="mb-4">
+                    <label for="newClassStatus"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Status</label>
+                    <select id="newClassStatus" name="newClassStatus" [(ngModel)]="newClass.status"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" (click)="closeModal()"
+                        class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 bg-primary text-white rounded-md hover:bg-secondary transition-colors">
+                        Add Class
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div *ngIf="showEditModal"
+        class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full flex items-center justify-center z-[1000]">
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl max-w-md w-full">
+            <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Edit Class</h3>
+            <form (ngSubmit)="updateClass()">
+                <div class="mb-4">
+                    <label for="editClassGrade"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Grade</label>
+                    <input type="text" id="editClassGrade" name="editClassGrade" [(ngModel)]="selectedClass.grade"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        (ngModelChange)="onGradeChange(selectedClass.grade || '')" required>
+                </div>
+                <div class="mb-4">
+                    <label for="editClassSection"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Section</label>
+                    <input type="text" id="editClassSection" name="editClassSection" [(ngModel)]="selectedClass.section"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label for="editClassTeacher"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Class Teacher</label>
+                    <input type="text" id="editClassTeacher" name="editClassTeacher"
+                        [(ngModel)]="selectedClass.classTeacher"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label for="editClassroom"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Classroom</label>
+                    <input type="text" id="editClassroom" name="editClassroom" [(ngModel)]="selectedClass.classroom"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label for="editClassStatus"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Status</label>
+                    <select id="editClassStatus" name="editClassStatus" [(ngModel)]="selectedClass.status"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="editStudents"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Current Students</label>
+                    <input type="number" id="editStudents" name="editStudents" [(ngModel)]="selectedClass.students"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        min="0" required>
+                </div>
+                <div class="mb-4">
+                    <label for="editMaxCapacity"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Max Capacity</label>
+                    <input type="number" id="editMaxCapacity" name="editMaxCapacity"
+                        [(ngModel)]="selectedClass.maxCapacity"
+                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        min="1" max="50" required>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" (click)="closeEditModal()"
+                        class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 bg-primary text-white rounded-md hover:bg-secondary transition-colors">
+                        Update Class
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

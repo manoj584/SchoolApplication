@@ -1,0 +1,201 @@
+<div class="flex justify-center items-center min-h-screen bg-gray-100 p-4">
+    <div class="bg-white shadow-md rounded-xl p-6 w-full max-w-xl">
+        <h4 class="text-center text-2xl font-semibold text-blue-600 mb-4">Register Here</h4>
+
+        <form (ngSubmit)="register()" #registerForm="ngForm" novalidate>
+            <div class="flex flex-wrap -mx-2">
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="text" [(ngModel)]="user.firstName" name="firstName" required minlength="3"
+                        #firstNameRef="ngModel" [class.border-red-500]="firstNameRef.invalid && firstNameRef.touched"
+                        placeholder="First Name"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="firstNameRef.invalid && firstNameRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="firstNameRef.errors?.['required']">First name is required.</div>
+                        <div *ngIf="firstNameRef.errors?.['minlength']">Minimum 3 characters required.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="text" [(ngModel)]="user.lastName" name="lastName" required minlength="3"
+                        #lastNameRef="ngModel" [class.border-red-500]="lastNameRef.invalid && lastNameRef.touched"
+                        placeholder="Last Name"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="lastNameRef.invalid && lastNameRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="lastNameRef.errors?.['required']">Last name is required.</div>
+                        <div *ngIf="lastNameRef.errors?.['minlength']">Minimum 3 characters required.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="email" [(ngModel)]="user.email" name="email" required
+                        pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$" #emailRef="ngModel"
+                        [class.border-red-500]="emailRef.invalid && emailRef.touched" placeholder="Email"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="emailRef.invalid && emailRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="emailRef.errors?.['required']">Email is required.</div>
+                        <div *ngIf="emailRef.errors?.['pattern']">Enter a valid email.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="tel" [(ngModel)]="user.contactNumber" name="contactNumber" required
+                        pattern="^[0-9]{10}$" #contactRef="ngModel"
+                        [class.border-red-500]="contactRef.invalid && contactRef.touched"
+                        placeholder="Mobile (10 digits)"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="contactRef.invalid && contactRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="contactRef.errors?.['required']">Contact Number is required.</div>
+                        <div *ngIf="contactRef.errors?.['pattern']">Must be exactly 10 digits.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="date" [(ngModel)]="user.dob" name="dob" required #dobRef="ngModel"
+                        [class.border-red-500]="dobRef.invalid && dobRef.touched"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="dobRef.invalid && dobRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="dobRef.errors?.['required']">Date of Birth is required.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="text" [(ngModel)]="user.aadharCard" name="aadharCard" required pattern="^[0-9]{12}$"
+                        #aadharRef="ngModel" [class.border-red-500]="aadharRef.invalid && aadharRef.touched"
+                        placeholder="Aadhar (12 digits)"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="aadharRef.invalid && aadharRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="aadharRef.errors?.['required']">Aadhar Card is required.</div>
+                        <div *ngIf="aadharRef.errors?.['pattern']">Must be exactly 12 digits.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4 relative">
+                    <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="user.password" name="password"
+                        placeholder="Password (min 6 chars)" required minlength="6" #passwordRef="ngModel"
+                        [class.border-red-500]="passwordRef.invalid && passwordRef.touched"
+                        class="w-full p-2 pr-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <button type="button" (click)="togglePasswordVisibility()"
+                        class="absolute right-3 top-2.5 text-gray-500">
+                        <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-.9 2.79-3.285 5-6.042 5.803M15.543 17.7a9.935 9.935 0 01-3.543.8c-4.477 0-8.268-2.943-9.542-7a9.935 9.935 0 013.543-.8" />
+                        </svg>
+
+                        <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.269-2.943-9.543-7a10.05 10.05 0 012.122-3.157m1.832-1.771A9.953 9.953 0 0112 5c4.478 0 8.269 2.943 9.543 7a9.969 9.969 0 01-1.249 2.592M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18" />
+                        </svg>
+                    </button>
+
+                    <div *ngIf="passwordRef.invalid && passwordRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="passwordRef.errors?.['required']">Password is required.</div>
+                        <div *ngIf="passwordRef.errors?.['minlength']">At least 6 characters required.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4 relative">
+                    <input [type]="showConfirmPassword ? 'text' : 'password'" [(ngModel)]="user.confirmPassword"
+                        name="confirmPassword" required #confirmPasswordRef="ngModel"
+                        [class.border-red-500]="(confirmPasswordRef.invalid && confirmPasswordRef.touched) || (user.password !== user.confirmPassword && confirmPasswordRef.touched)"
+                        placeholder="Confirm Password"
+                        class="w-full p-2 pr-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <button type="button" (click)="toggleConfirmPasswordVisibility()"
+                        class="absolute right-3 top-2.5 text-gray-500">
+                        <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-.9 2.79-3.285 5-6.042 5.803M15.543 17.7a9.935 9.935 0 01-3.543.8c-4.477 0-8.268-2.943-9.542-7a9.935 9.935 0 013.543-.8" />
+                        </svg>
+
+                        <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.269-2.943-9.543-7a10.05 10.05 0 012.122-3.157m1.832-1.771A9.953 9.953 0 0112 5c4.478 0 8.269 2.943 9.543 7a9.969 9.969 0 01-1.249 2.592M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18" />
+                        </svg>
+                    </button>
+                    <div *ngIf="(confirmPasswordRef.invalid && confirmPasswordRef.touched) || (user.password !== user.confirmPassword && confirmPasswordRef.touched)"
+                        class="text-red-500 text-sm mt-1">
+                        <div *ngIf="confirmPasswordRef.errors?.['required']">Confirm Password is required.</div>
+                        <div *ngIf="user.password !== user.confirmPassword">Passwords do not match.</div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="text" [(ngModel)]="user.city" name="city" required #cityRef="ngModel"
+                        [class.border-red-500]="cityRef.invalid && cityRef.touched" placeholder="City"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="cityRef.invalid && cityRef.touched" class="text-red-500 text-sm mt-1">
+                        City is required.
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="text" [(ngModel)]="user.district" name="district" required #districtRef="ngModel"
+                        [class.border-red-500]="districtRef.invalid && districtRef.touched" placeholder="District"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="districtRef.invalid && districtRef.touched" class="text-red-500 text-sm mt-1">
+                        District is required.
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="text" [(ngModel)]="user.state" name="state" required #stateRef="ngModel"
+                        [class.border-red-500]="stateRef.invalid && stateRef.touched" placeholder="State"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="stateRef.invalid && stateRef.touched" class="text-red-500 text-sm mt-1">
+                        State is required.
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 px-2 mb-4">
+                    <input type="number" [(ngModel)]="user.pincode" name="pincode" required pattern="^[0-9]{6}$"
+                        #pincodeRef="ngModel" [class.border-red-500]="pincodeRef.invalid && pincodeRef.touched"
+                        placeholder="Pincode (6 digits)"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="pincodeRef.invalid && pincodeRef.touched" class="text-red-500 text-sm mt-1">
+                        <div *ngIf="pincodeRef.errors?.['required']">Pincode is required.</div>
+                        <div *ngIf="pincodeRef.errors?.['pattern']">Must be exactly 6 digits.</div>
+                    </div>
+                </div>
+
+                <div class="w-full px-2 mb-4">
+                    <input type="text" [(ngModel)]="user.addressLine1" name="addressLine1" required
+                        #address1Ref="ngModel" [class.border-red-500]="address1Ref.invalid && address1Ref.touched"
+                        placeholder="Address Line 1"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <div *ngIf="address1Ref.invalid && address1Ref.touched" class="text-red-500 text-sm mt-1">
+                        Address Line 1 is required.
+                    </div>
+                </div>
+
+                <div class="w-full px-2 mb-6">
+                    <input type="text" [(ngModel)]="user.addressLine2" name="addressLine2"
+                        placeholder="Address Line 2 (Optional)"
+                        class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-300" />
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" [disabled]="registerForm.invalid"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-lg disabled:opacity-50">
+                    Register
+                </button>
+            </div>
+        </form>
+
+        <p class="text-center text-sm mt-4 text-gray-600">
+            Already Registered?
+            <a class="text-blue-600 hover:underline cursor-pointer" (click)="goToLogin()">Login</a>
+        </p>
+    </div>
+</div>
+
+<app-alert-modal></app-alert-modal>

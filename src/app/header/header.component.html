@@ -1,0 +1,30 @@
+<header class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 px-6 py-4 z-10">
+    <div class="flex items-center justify-between">
+        <div class="flex items-center">
+            <button (click)="onToggleSidebar()"
+                class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none mr-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+            <h1 class="text-xl font-semibold text-gray-900 dark:text-white">{{ pageTitle }}</h1>
+        </div>
+        <div class="flex items-center space-x-6">
+            <button (click)="onToggleTheme()" class="theme-toggle text-2xl focus:outline-none">
+                <span *ngIf="!isDarkMode">☀️</span>
+                <span *ngIf="isDarkMode">🌙</span>
+            </button>
+            <div class="flex items-center space-x-3 user-menu">
+                <div
+                    class="user-avatar bg-primary text-white rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold">
+                    {{ userInitials }}
+                </div>
+                <div class="ml-3">
+                    <div class="font-medium text-gray-900 dark:text-white">{{ userName }}</div>
+                    <div class="text-sm text-secondary dark:text-gray-400">{{ userType }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

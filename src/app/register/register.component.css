@@ -1,0 +1,61 @@
+/* CARD LAYOUT */
+.card {
+  border: 1px solid lightblue;
+  border-radius: 10px;
+  background-color: #fff;
+  padding: 2rem;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.1);
+}
+
+/* TITLE */
+.card-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem !important;
+  text-align: center;
+  color: #007bff;
+}
+
+/* SPACING UTILITIES */
+.mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+.px-4 {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+/* MESSAGE UNDER FORM */
+.message {
+  font-size: 0.9rem;
+  color: #555;
+  text-align: center;
+}
+
+.message a {
+  color: #007bff;
+  font-weight: 500;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.message a:hover {
+  color: #0056b3;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* GUTTER FIX FOR REGISTER FORM */
+.row.gx-2 > .col-6,
+.row.gx-2 > .col-12 {
+  padding-right: 0.25rem !important;
+  padding-left: 0.25rem !important;
+}

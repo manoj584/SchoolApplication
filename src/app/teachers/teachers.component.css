@@ -1,0 +1,16 @@
+.primary {
+  background-color: #2563eb;
+}
+
+.secondary {
+  background-color: #1e40af;
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}

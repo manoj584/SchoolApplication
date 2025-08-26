@@ -1,0 +1,46 @@
+<div id="schedule" class="section fade-in px-4 sm:px-6 lg:px-8">
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Time Table</h2>
+        <p class="text-gray-600 dark:text-gray-400">Manage class schedules and timetables</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md overflow-x-auto dark:bg-gray-800 dark:text-gray-300">
+        <div class="grid min-w-max" [style.gridTemplateColumns]="'auto repeat(' + daysOfWeek.length + ', 1fr)'">
+
+            <!-- Header Row -->
+            <div
+                class="bg-gray-100 dark:bg-gray-700 p-3 text-sm font-bold text-center border border-gray-200 dark:border-gray-600">
+                Time
+            </div>
+            <div *ngFor="let day of daysOfWeek"
+                class="bg-gray-100 dark:bg-gray-700 p-3 text-sm font-bold text-center border border-gray-200 dark:border-gray-600">
+                {{ day.display }}
+            </div>
+
+            <!-- Time Slot Rows -->
+            <ng-container *ngFor="let timeSlot of timeSlots; let i = index">
+                <!-- Time Label -->
+                <div
+                    class="p-3 text-center font-medium text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
+                    {{ timeSlot.display }}
+                </div>
+
+                <!-- Subject Cells -->
+                <div *ngFor="let cell of scheduleGrid[i]; let j = index"
+                    class="p-3 border border-gray-200 dark:border-gray-600"
+                    [class.border-r-0]="j === daysOfWeek.length - 1">
+
+                    <ng-container *ngIf="cell.subjectName">
+                        <div class="p-2 rounded-md text-sm shadow-sm"
+                            [ngClass]="[cell.colorClass, cell.textColorClass]">
+                            <div class="font-semibold truncate">{{ cell.subjectName }}</div>
+                            <div class="text-xs truncate">{{ cell.instructorName }}</div>
+                            <div class="text-xs truncate">{{ cell.roomName }}</div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+
+        </div>
+    </div>
+</div>

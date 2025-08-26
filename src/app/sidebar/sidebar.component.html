@@ -1,0 +1,79 @@
+<nav [class.hidden]="!sidebarOpen"
+    class="sidebar fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg border-r border-gray-200 dark:border-gray-700 z-40 transition-all duration-300 transform"
+    [class.-translate-x-full]="!sidebarOpen" [class.translate-x-0]="sidebarOpen">
+    <div
+        class="sidebar-header flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+        <div class="logo text-2xl font-bold text-primary dark:text-white">🏫</div>
+        <div class="sidebar-title ml-2">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">School Management</h3>
+            <p class="text-sm text-secondary dark:text-gray-400">Admin Dashboard</p>
+        </div>
+    </div>
+    <div class="sidebar-nav mt-6 flex flex-col space-y-2 px-4">
+        <a routerLink="/dashboard" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">📊</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+        <a routerLink="/students" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">🎓</span>
+            <span class="nav-text">Students</span>
+        </a>
+        <a routerLink="/teachers" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">👨‍🏫</span>
+            <span class="nav-text">Teachers</span>
+        </a>
+        <a routerLink="/classes" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">🏘️</span>
+            <span class="nav-text">Classes</span>
+        </a>
+        <a routerLink="/subjects" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">📚</span>
+            <span class="nav-text">Subjects</span>
+        </a>
+        <a routerLink="/schedule" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">🕘</span>
+            <span class="nav-text">Time Table</span>
+        </a>
+        <a routerLink="/results" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">📝</span>
+            <span class="nav-text">Exams &amp; Results</span>
+        </a>
+        <a routerLink="/attendance" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">📅</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+        <a routerLink="/announcements" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">📢</span>
+            <span class="nav-text">Announcements</span>
+        </a>
+        <a routerLink="/profile" routerLinkActive="bg-primary text-white"
+            class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
+            <span class="nav-icon text-xl">⚙️</span>
+            <span class="nav-text">Profile Settings</span>
+        </a>
+
+        <!-- Logout Option -->
+        <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <button (click)="logout()"
+                class="nav-item w-full flex items-center space-x-3 px-5 py-2 rounded-md hover:bg-red-600 hover:text-white transition-colors text-red-500 dark:text-red-400">
+                <span class="nav-icon text-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h5a3 3 0 013 3v1" />
+                    </svg>
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </div>
+</nav>
