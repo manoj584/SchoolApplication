@@ -1,27 +1,74 @@
-# SchoolApp
+🏫 SchoolApplication
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.10.
+SchoolApp is a modern, web-based School Management System built with Angular 18 and Tailwind CSS.
+It provides an intuitive interface for managing students, subjects, announcements, and user profiles, helping educational institutions streamline their daily operations and data management efficiently.
 
-## Development server
+🌟 Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+👩‍🏫 Student Management – Add, update, and delete student details
 
-## Code scaffolding
+📚 Subject Management – Manage and organize subjects dynamically (integrated with .NET APIs)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+📢 Announcements – Post and manage school announcements
 
-## Build
+👤 User Profile – Update profile details and change passwords with confirmation modals
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+⚙️ Reusable Alert Service – Custom confirmation and alert modals across all components
 
-## Running unit tests
+🧭 Sidebar Navigation – Responsive and user-friendly sidebar menu
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+🎨 Tailwind CSS UI – Clean, modern, and mobile-friendly design
 
-## Running end-to-end tests
+🛠️ Tech Stack
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+| Category            | Technology          | Purpose                                                                            |
+| ------------------- | ------------------- | ---------------------------------------------------------------------------------- |
+| Frontend Framework  | **Angular 18**      | Cutting-edge framework for a robust and dynamic Single-Page Application (SPA).     |
+| Styling             | **Tailwind CSS**    | Utility-first CSS framework for rapid development and clean, responsive UI design. |
+| Backend Integration | **.NET Web API**    | Secure and performant backend solution for data persistence and API endpoints.     |
+| Unit Testing        | **Karma & Jasmine** | Frameworks for comprehensive unit testing to ensure application reliability.       |
+| Package Manager     | **npm**             | Standard package manager for handling dependencies and project scripts.            |
+
+## Installation
+
+```bash
+npm install
+```
+
+## Running the app
+
+```bash
+ng serve
+```
+
+## Running the tests
+
+```bash
+ng test
+```
+
+## Running the end-to-end tests
+
+```bash
+ng e2e
+```
 
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## License
+
+MIT License
+
+## Contact
+
+For any inquiries or support, please contact [Your Name](mailto:manojbhaskar01234@gmail.com).
+
+## Acknowledgments
+
+- [Angular](https://angular.io/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [.NET Web API](https://docs.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-8.0)
+- [Karma](https://karma-runner.github.io/)
+- [Jasmine](https://jasmine.github.io/)
