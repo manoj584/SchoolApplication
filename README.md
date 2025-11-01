@@ -1,7 +1,6 @@
 🏫 SchoolApplication
 
-SchoolApp is a modern, web-based School Management System built with Angular 18 and Tailwind CSS.
-It provides an intuitive interface for managing students, subjects, announcements, and user profiles, helping educational institutions streamline their daily operations and data management efficiently.
+SchoolApp is a modern, web-based School Management System built with Angular 18 and Tailwind CSS. It provides an intuitive interface for managing students, subjects, announcements, and user profiles, helping educational institutions streamline their daily operations and data management efficiently.
 
 🌟 Features
 
