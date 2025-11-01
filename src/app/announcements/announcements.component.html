@@ -14,9 +14,7 @@
                 <div class="flex items-center">
                     <div class="w-10 h-10 rounded-full flex items-center justify-center"
                         [ngClass]="getCategoryClasses(announcement.category).bg">
-                        <span class="font-semibold" [ngClass]="getCategoryClasses(announcement.category).text">
-                            {{ getCategoryIcon(announcement.category) }}
-                        </span>
+                        <i class="bi text-lg" [ngClass]="[getCategoryIcon(announcement.category), getCategoryClasses(announcement.category).text]"></i>
                     </div>
                     <div class="ml-4">
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ announcement.title }}</h3>
@@ -32,9 +30,9 @@
             <p class="text-gray-700 dark:text-gray-300 mb-4">{{ announcement.content }}</p>
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-300">
-                    <span>👁️ {{ announcement.views }} views</span>
-                    <span *ngIf="announcement.dueDate">📅 Due: {{ formatDate(announcement.dueDate) }}</span>
-                    <span *ngIf="!announcement.dueDate">📅 Posted: {{ formatDate(announcement.postDate) }}</span>
+                    <span><i class="bi bi-eye-fill mr-1"></i> {{ announcement.views }} views</span>
+                    <span *ngIf="announcement.dueDate"><i class="bi bi-calendar-check mr-1"></i> Due: {{ formatDate(announcement.dueDate) }}</span>
+                    <span *ngIf="!announcement.dueDate"><i class="bi bi-calendar3 mr-1"></i> Posted: {{ formatDate(announcement.postDate) }}</span>
                 </div>
                 <div class="flex space-x-2">
                     <button class="text-primary hover:text-secondary mr-3"

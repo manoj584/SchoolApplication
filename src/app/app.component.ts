@@ -14,9 +14,11 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
+  title = 'school-app';
   sidebarOpen: boolean = true;
   isDarkMode: boolean = false;
   showLayout: boolean = true;
+  currentYear = new Date().getFullYear();
 
   constructor(private router: Router) { }
 

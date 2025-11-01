@@ -11,9 +11,10 @@ import { RouterModule, Router } from '@angular/router'; // Import Router for nav
   styleUrl: './header.component.css' // Ensure this path is correct
 })
 export class HeaderComponent {
-  // Output event to notify parent (AppComponent) to toggle sidebar
-  @Output() sidebarToggle = new EventEmitter<void>();
+  // Input and Output properties
+  @Input() isSidebarOpen: boolean = false;
   @Input() isDarkMode: boolean = false;
+  @Output() sidebarToggle = new EventEmitter<void>();
   @Output() toggleDarkMode = new EventEmitter<void>();
 
   userInitials = 'AD';

@@ -158,12 +158,12 @@ export class AnnouncementsComponent {
 
   getCategoryIcon(category: AnnouncementCategory): string {
     switch (category) {
-      case 'Important': return '📢';
-      case 'General': return '📚';
-      case 'Urgent': return '⚠️';
-      case 'Event': return '🗓️';
-      case 'Academic': return '🎓';
-      default: return '';
+      case 'Important': return 'bi-exclamation-triangle-fill';
+      case 'General': return 'bi-info-circle-fill';
+      case 'Urgent': return 'bi-exclamation-circle-fill';
+      case 'Event': return 'bi-calendar-event-fill';
+      case 'Academic': return 'bi-mortarboard-fill';
+      default: return 'bi-info-circle';
     }
   }
 

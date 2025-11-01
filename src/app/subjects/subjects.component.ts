@@ -121,6 +121,8 @@ export class SubjectsComponent {
     this.selectedSubject = null;
   }
 
+
+
   saveSubjectEdits() {
     const index = this.subjects.findIndex(s => s.id === this.selectedSubject.id);
     if (index !== -1) {
@@ -147,13 +149,26 @@ export class SubjectsComponent {
   }
 
   getSubjectIcon(name: string): string {
-    const lowerCaseName = name.toLowerCase();
-    if (lowerCaseName.includes('math')) return '🔢';
-    if (lowerCaseName.includes('science')) return '🔬';
-    if (lowerCaseName.includes('english')) return '📚';
-    if (lowerCaseName.includes('hindi')) return '🇮🇳';
-    if (lowerCaseName.includes('telugu')) return '🗣️';
-    return '📖';
+    const iconMap: {[key: string]: string} = {
+      'telugu': 'bi-translate',
+      'hindi': 'bi-translate',
+      'english': 'bi-translate',
+      'mathematics': 'bi-calculator',
+      'math': 'bi-calculator',
+      'science': 'bi-egg-fried',
+      'social': 'bi-globe',
+      'physics': 'bi-rocket',
+      'chemistry': 'bi-flask',
+      'biology': 'bi-flower1',
+      'history': 'bi-hourglass-split',
+      'geography': 'bi-globe-americas',
+      'civics': 'bi-building',
+      'computer': 'bi-laptop'
+    };
+
+    const lowerName = name.toLowerCase();
+    const foundIcon = Object.keys(iconMap).find(key => lowerName.includes(key));
+    return foundIcon ? iconMap[foundIcon] : 'bi-book';
   }
 
   getColorClass(index: number): string {

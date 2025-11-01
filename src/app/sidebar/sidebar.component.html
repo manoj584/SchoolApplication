@@ -1,63 +1,73 @@
 <nav [class.hidden]="!sidebarOpen"
-    class="sidebar fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg border-r border-gray-200 dark:border-gray-700 z-40 transition-all duration-300 transform"
-    [class.-translate-x-full]="!sidebarOpen" [class.translate-x-0]="sidebarOpen">
-    <div
-        class="sidebar-header flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-        <div class="logo text-2xl font-bold text-primary dark:text-white">🏫</div>
-        <div class="sidebar-title ml-2">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">School Management</h3>
-            <p class="text-sm text-secondary dark:text-gray-400">Admin Dashboard</p>
+    class="sidebar fixed inset-y-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg border-r border-gray-200 dark:border-gray-700 z-30 transition-all duration-300 ease-in-out transform flex flex-col"
+    [class.-translate-x-full]="!sidebarOpen" [class.translate-x-0]="sidebarOpen"
+    [class.lg:translate-x-0]="true">
+    <div class="sidebar-header flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+        <div class="flex items-center">
+            <div class="logo text-2xl font-bold text-primary dark:text-white">
+                <i class="bi bi-mortarboard"></i>
+            </div>
+            <div class="sidebar-title ml-2">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">School Management</h3>
+                <p class="text-sm text-secondary dark:text-gray-400">Admin Dashboard</p>
+            </div>
         </div>
+        <!-- Close button - visible on mobile when sidebar is open -->
+        <button (click)="onCloseSidebar()"
+                class="sidebar-close-btn lg:hidden text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 focus:outline-none ml-2"
+                aria-label="Close menu">
+            <i class="bi bi-x-square-fill text-2xl"></i>
+        </button>
     </div>
     <div class="sidebar-nav mt-6 flex flex-col space-y-2 px-4">
         <a routerLink="/dashboard" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">📊</span>
+            <i class="bi bi-speedometer2 text-lg"></i>
             <span class="nav-text">Dashboard</span>
         </a>
         <a routerLink="/students" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">🎓</span>
+            <i class="bi bi-people-fill text-lg"></i>
             <span class="nav-text">Students</span>
         </a>
         <a routerLink="/teachers" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">👨‍🏫</span>
+            <i class="bi bi-person-workspace text-lg"></i>
             <span class="nav-text">Teachers</span>
         </a>
         <a routerLink="/classes" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">🏘️</span>
+            <i class="bi bi-building text-lg"></i>
             <span class="nav-text">Classes</span>
         </a>
         <a routerLink="/subjects" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">📚</span>
+            <i class="bi bi-book text-lg"></i>
             <span class="nav-text">Subjects</span>
         </a>
         <a routerLink="/schedule" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">🕘</span>
+            <i class="bi bi-calendar-week text-lg"></i>
             <span class="nav-text">Time Table</span>
         </a>
         <a routerLink="/results" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">📝</span>
+            <i class="bi bi-file-text text-lg"></i>
             <span class="nav-text">Exams &amp; Results</span>
         </a>
         <a routerLink="/attendance" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">📅</span>
+            <i class="bi bi-clipboard-check text-lg"></i>
             <span class="nav-text">Attendance</span>
         </a>
         <a routerLink="/announcements" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">📢</span>
+            <i class="bi bi-megaphone text-lg"></i>
             <span class="nav-text">Announcements</span>
         </a>
         <a routerLink="/profile" routerLinkActive="bg-primary text-white"
             class="nav-item flex items-center space-x-3 px-3 py-2 rounded-md hover:bg-primary hover:text-white transition-colors text-gray-700 dark:text-gray-200">
-            <span class="nav-icon text-xl">⚙️</span>
+            <i class="bi bi-gear text-lg"></i>
             <span class="nav-text">Profile Settings</span>
         </a>
 

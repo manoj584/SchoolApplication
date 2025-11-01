@@ -1,5 +1,5 @@
 // src/app/sidebar/sidebar.component.ts
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from '@angular/router'; // Import RouterModule, Router, ActivatedRoute
 import { AlertService } from '../services/alert.service';// Import your service
@@ -7,12 +7,13 @@ import { AlertService } from '../services/alert.service';// Import your service
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterModule], // Crucial: Add RouterModule here
+  imports: [CommonModule, RouterModule],
   templateUrl: './sidebar.component.html',
-  styleUrl: './sidebar.component.css' // Ensure this path is correct
+  styleUrls: ['./sidebar.component.css']
 })
 export class SidebarComponent implements OnInit {
   @Input() sidebarOpen: boolean = true; // Now an input property from parent
+  @Output() closeSidebar = new EventEmitter<void>();
 
   // These can be removed if they are only for the header, or kept if the sidebar also displays user info
   userInitials = 'AD';
@@ -60,5 +61,10 @@ export class SidebarComponent implements OnInit {
       // Redirect to login or home
       this.router.navigate(['/login']); // 🔁 Change to your login route
     }
+  }
+
+  // Handle close button click
+  onCloseSidebar(): void {
+    this.closeSidebar.emit();
   }
 }

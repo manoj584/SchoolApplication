@@ -1,0 +1,86 @@
+.sidebar-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease-in-out;
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+}
+
+.sidebar-close-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: scale(1.05);
+}
+
+.dark .sidebar-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Sidebar header styles */
+.sidebar-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Make the close icon more visible */
+.sidebar-close-btn i {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Sidebar navigation container */
+.sidebar-nav {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  flex-grow: 1;
+  padding-bottom: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 280px; /* Slightly wider on mobile for better readability */
+  }
+  
+  .sidebar-nav {
+    padding-bottom: 2rem; /* Extra space at the bottom for better scrolling */
+  }
+  
+  .nav-item {
+    min-width: max-content; /* Ensure items don't wrap */
+    padding: 0.75rem 1.25rem; /* Larger touch targets */
+  }
+}
+
+/* Ensure the sidebar can be scrolled on very small devices */
+@media (max-height: 500px) {
+  .sidebar {
+    overflow-y: auto;
+  }
+}
+
+/* Improve scrollbar appearance */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.dark .sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}

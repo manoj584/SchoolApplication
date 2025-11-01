@@ -1,48 +1,76 @@
 <div id="dashboard" class="section fade-in">
-    <div class="mb-8">
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Dashboard Overview</h2>
-        <p class="text-gray-600 dark:text-gray-300">Welcome to your school management system</p>
+    <!-- Dashboard Header -->
+    <div class="mb-6 sm:mb-8">
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1 sm:mb-2">
+            Dashboard Overview
+        </h1>
+        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300">
+            Welcome to your school management system
+        </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div *ngFor="let stat of stats" class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 card-hover">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5 lg:gap-6 mb-6 sm:mb-8">
+        <div *ngFor="let stat of stats" 
+             class="bg-white dark:bg-gray-800 rounded-lg shadow-sm sm:shadow-md p-4 sm:p-5 md:p-6 card-hover transition-all duration-200">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center" [ngClass]="stat.bgColor">
-                        <span class="font-semibold" [ngClass]="stat.textColor">{{ stat.icon }}</span>
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center" [ngClass]="stat.bgColor">
+                        <i class="bi text-base sm:text-lg" [ngClass]="[stat.icon, stat.textColor]"></i>
                     </div>
                 </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-600 dark:text-gray-300">{{ stat.title }}</p>
-                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stat.value }}</p>
+                <div class="ml-3 sm:ml-4">
+                    <p class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-300">{{ stat.title }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{{ stat.value }}</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h3>
-            <div class="space-y-3">
-                <button *ngFor="let action of quickActions" (click)="navigateTo(action.route)"
-                    class="w-full text-left p-3 rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-900 dark:text-white">
-                    <div class="flex items-center">
-                        <span class="mr-3" [ngClass]="action.color">{{ action.icon }}</span>
-                        <span class="font-medium">{{ action.title }}</span>
-                    </div>
-                </button>
+    <!-- Main Content Area -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+        <!-- Quick Actions Card -->
+        <div class="xl:col-span-1 bg-white dark:bg-gray-800 rounded-lg shadow-sm sm:shadow-md overflow-hidden">
+            <div class="p-4 sm:p-5 md:p-6">
+                <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4">
+                    Quick Actions
+                </h3>
+                <div class="space-y-2 sm:space-y-3">
+                    <button *ngFor="let action of quickActions" 
+                            (click)="navigateTo(action.route)"
+                            class="w-full text-left p-2.5 sm:p-3 rounded-md border border-gray-200 dark:border-gray-600 
+                                   hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-900 dark:text-white
+                                   flex items-center">
+                        <i class="bi text-lg mr-2.5 sm:mr-3" [ngClass]="[action.icon, action.color]"></i>
+                        <span class="text-sm sm:text-base font-medium">{{ action.title }}</span>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Recent Activities</h3>
-            <div class="space-y-3">
-                <div *ngFor="let activity of recentActivities"
-                    class="flex items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span class="mr-3" [ngClass]="activity.color">{{ activity.icon }}</span>
-                    <div>
-                        <p class="font-medium text-sm text-gray-900 dark:text-white">{{ activity.title }}</p>
-                        <p class="text-xs text-gray-600 dark:text-gray-300">{{ activity.subtitle }}</p>
+        <!-- Recent Activities Card -->
+        <div class="xl:col-span-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm sm:shadow-md overflow-hidden">
+            <div class="p-4 sm:p-5 md:p-6">
+                <div class="flex justify-between items-center mb-3 sm:mb-4">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                        Recent Activities
+                    </h3>
+                    <button class="text-xs sm:text-sm text-primary hover:text-secondary transition-colors">
+                        View All
+                    </button>
+                </div>
+                <div class="space-y-2 sm:space-y-3">
+                    <div *ngFor="let activity of recentActivities"
+                        class="flex items-center p-2.5 sm:p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
+                        <i class="bi text-lg mr-2.5 sm:mr-3 flex-shrink-0" [ngClass]="[activity.icon, activity.color]"></i>
+                        <div class="min-w-0">
+                            <p class="text-sm sm:text-base font-medium text-gray-900 dark:text-white truncate">
+                                {{ activity.title }}
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-gray-300 truncate">
+                                {{ activity.subtitle }}
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
